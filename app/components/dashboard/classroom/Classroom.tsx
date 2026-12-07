@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useParams, useSearchParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Cookies from 'js-cookie';
 import { useTheme } from '@/app/context/ThemeContext';
 import {
@@ -20,9 +20,10 @@ import { TopicsOverView } from './TopicsOverviewModel';
 import { ExamsOverviewModal } from './ExamsOverViewModel';
 import IsCreatingTopic from '../settings/CreatingTopic';
 
-interface LectureRoomPageProps {
-  programId?: string;
-}
+// interface LectureRoomPageProps {
+//   programId?: string;
+// }
+// { programId: propProgramId }: LectureRoomPageProps
 
 export interface StagedQuestion {
   text: string;
@@ -31,19 +32,13 @@ export interface StagedQuestion {
   submittedAt?: string;
 }
 
-export default function LectureRoomPage({ programId: propProgramId }: LectureRoomPageProps) {
+export default function LectureRoomPage() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
-  const params = useParams<{ programId?: string }>();
-  const searchParams = useSearchParams();
-
   const userId = Cookies.get('userId') ?? '';
-  const programId = 
-    propProgramId ||
-    params?.programId ||
-    searchParams.get('programId') ||
-    '';
+  const params = useParams();
+  const programId = params['program-id'] as string;
 
   // Room Data & Fetch State
   const [roomData, setRoomData] = useState<ProgramRoomData | null>(null);
