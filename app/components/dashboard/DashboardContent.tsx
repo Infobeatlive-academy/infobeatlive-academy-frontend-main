@@ -1,7 +1,8 @@
-
 'use client';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTheme } from '../../context/ThemeContext';
+import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie'; 
 
 interface DashboardContentProps {
   title: string;
@@ -10,8 +11,21 @@ interface DashboardContentProps {
 }
 
 const DashboardContent: React.FC<DashboardContentProps> = ({ title, description, children }) => {
- 
-  const { theme } = useTheme();
+
+      const { theme } = useTheme();
+      const router = useRouter();
+
+      useEffect(() => {
+        
+          const userId =  Cookies.get('userId');
+          const token = Cookies.get('accessToken');
+          const isAuthenticated = Cookies.get('isAuthenticated');
+    
+          if (!userId && !token && !isAuthenticated) {
+            router.push('/auth/signin');
+          } 
+        
+      }, []);
 
   return (
     <div className={`p-2 sm:p-6 rounded- overflow-y-auto  h-screen 

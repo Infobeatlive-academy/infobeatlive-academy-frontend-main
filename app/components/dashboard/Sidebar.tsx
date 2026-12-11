@@ -1,15 +1,15 @@
 'use client';
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { XMarkIcon, LifebuoyIcon } from '@heroicons/react/24/outline';
-import { ArrowRightCircle, GraduationCap, HomeIcon, MailIcon,  BookOpen, School, School2, 
-BrainCircuit, LockIcon, MessageCircle, 
-DownloadIcon, PlayIcon, VideoIcon,
-ShieldCheck} from 'lucide-react';
+import { XMarkIcon } from '@heroicons/react/24/outline';
+import { ArrowRightCircle, HomeIcon, MailIcon, School, 
+LockIcon, MessageCircle,  VideoIcon, ShieldCheck} from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import {  CurrencyDollarIcon } from '@heroicons/react/24/solid';
 import {  Cog6ToothIcon} from '@heroicons/react/24/outline';
+import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie'; 
 
 interface SidebarProps {
   isOpen: boolean;
@@ -21,6 +21,20 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const pathname = usePathname();
+  const router = useRouter();
+    
+      useEffect(() => {
+        
+          const userId =  Cookies.get('userId');
+          const token = Cookies.get('accessToken');
+          const isAuthenticated = Cookies.get('isAuthenticated');
+    
+          if (!userId && !token && !isAuthenticated) {
+            router.push('/auth/signin');
+          } 
+        
+      }, []);
+  
 
   const newTabLinks = ['/contact', '/', '/feedback', '/support', '/#faq', '/pricing', '/terms-of-service', '/privacy-policy' ];
 

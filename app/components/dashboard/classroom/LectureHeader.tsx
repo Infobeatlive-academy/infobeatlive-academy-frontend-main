@@ -134,9 +134,8 @@ export const LectureHeader: React.FC<LectureHeaderProps> = ({
           <button
             onClick={toggleTheme}
             className={`p-2 rounded-xl border transition-all ${
-              isDark ? 'bg-zinc-900 border-zinc-700 text-amber-400' : 'bg-zinc-100 border-zinc-300 text-zinc-700'
-            }`}
-          >
+              isDark ? 'bg-zinc-900 border-zinc-700 text-amber-400' 
+              : 'bg-zinc-100 border-zinc-300 text-zinc-700' }`}>
             {isDark ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
           </button>
 

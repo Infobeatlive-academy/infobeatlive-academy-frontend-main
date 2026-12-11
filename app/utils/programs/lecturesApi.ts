@@ -119,7 +119,7 @@ export const lecturesApi = {
     payload: CreateLecturePayload
   ): Promise<LectureSingleResponse> {
     return fetchWithAuth<LectureSingleResponse>(
-      `/programs/${programId}/lectures`,
+      `/programs/lectures/programs/${programId}/lectures/create`,
       {
         method: "POST",
         body: JSON.stringify(payload),
@@ -134,7 +134,7 @@ export const lecturesApi = {
   ): Promise<LectureListResponse> {
     const qs = buildLecturesQueryString(params);
     return fetchWithAuth<LectureListResponse>(
-      `/programs/${programId}/lectures${qs}`,
+      `/programs/lectures/programs/${programId}/lectures/get-by-program${qs}`,
       {
         method: "GET",
       }
@@ -147,7 +147,7 @@ export const lecturesApi = {
     lectureId: string
   ): Promise<LectureSingleResponse> {
     return fetchWithAuth<LectureSingleResponse>(
-      `/programs/${programId}/lectures/${lectureId}`,
+      `/programs/lectures/programs/${programId}/lectures/${lectureId}/get-by-id`,
       {
         method: "GET",
       }
@@ -161,7 +161,7 @@ export const lecturesApi = {
     payload: UpdateLecturePayload
   ): Promise<LectureSingleResponse> {
     return fetchWithAuth<LectureSingleResponse>(
-      `/programs/${programId}/lectures/${lectureId}`,
+      `/programs/lectures/programs/${programId}/lectures/${lectureId}/patch`,
       {
         method: "PATCH",
         body: JSON.stringify(payload),
@@ -175,7 +175,7 @@ export const lecturesApi = {
     lectureId: string
   ): Promise<LectureDeleteResponse> {
     return fetchWithAuth<LectureDeleteResponse>(
-      `/programs/${programId}/lectures/${lectureId}`,
+      `/programs/lectures/programs/${programId}/lectures/${lectureId}/delete`,
       {
         method: "DELETE",
       }

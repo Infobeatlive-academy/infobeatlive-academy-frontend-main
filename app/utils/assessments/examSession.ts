@@ -271,7 +271,7 @@ export const examSessionApi = {
     if (query?.userId) params.append("userId", query.userId);
 
     const queryString = params.toString();
-    const endpoint = `/assessment/exam-session/assessment-sessions${queryString ? `?${queryString}` : ""}`;
+    const endpoint = `/assessment/exam-session/assessment-sessions/get-all${queryString ? `?${queryString}` : ""}`;
 
     return fetchWithAuth<PaginatedSessionResponse>(endpoint, {
       method: "GET",
@@ -291,7 +291,7 @@ export const examSessionApi = {
    * Get a single exam session by its ID (includes questions and evaluation report)
    */
   async getSessionById(id: string): Promise<SingleSessionResponse> {
-    return fetchWithAuth<SingleSessionResponse>(`/assessment/exam-session/assessment-sessions/${id}`, {
+    return fetchWithAuth<SingleSessionResponse>(`/assessment/exam-session/assessment-sessions/${id}/get-by-id`, {
       method: "GET",
     });
   },
@@ -300,7 +300,7 @@ export const examSessionApi = {
    * Update an exam session by ID
    */
   async updateSession(id: string, data: UpdateExamSessionInput): Promise<SingleSessionResponse> {
-    return fetchWithAuth<SingleSessionResponse>(`/assessment/exam-session/assessment-sessions/${id}`, {
+    return fetchWithAuth<SingleSessionResponse>(`/assessment/exam-session/assessment-sessions/${id}/patch`, {
       method: "PATCH",
       body: JSON.stringify(data),
     });
@@ -310,7 +310,7 @@ export const examSessionApi = {
    * Delete an exam session by ID
    */
   async deleteSession(id: string): Promise<BaseApiResponse> {
-    return fetchWithAuth<BaseApiResponse>(`/assessment/exam-session/assessment-sessions/${id}`, {
+    return fetchWithAuth<BaseApiResponse>(`/assessment/exam-session/assessment-sessions/${id}/delete`, {
       method: "DELETE",
     });
   },

@@ -170,7 +170,7 @@ export const examQuestionApi = {
    * Get a single question by ID (includes user responses)
    */
   async getQuestionById(id: string): Promise<SingleQuestionResponse> {
-    return fetchWithAuth<SingleQuestionResponse>(`/assessment/exam-question/assessment-questions/${id}`, {
+    return fetchWithAuth<SingleQuestionResponse>(`/assessment/exam-question/assessment-questions/${id}/get`, {
       method: "GET",
     });
   },
@@ -182,7 +182,7 @@ export const examQuestionApi = {
     id: string,
     data: UpdateQuestionInput
   ): Promise<SingleQuestionResponse> {
-    return fetchWithAuth<SingleQuestionResponse>(`/assessment/exam-question/assessment-questions/${id}`, {
+    return fetchWithAuth<SingleQuestionResponse>(`/assessment/exam-question/assessment-questions/${id}/patch`, {
       method: "PATCH",
       body: JSON.stringify(data),
     });
@@ -208,7 +208,7 @@ export const examQuestionApi = {
    * Delete a question by ID
    */
   async deleteQuestion(id: string): Promise<DeleteQuestionResponse> {
-    return fetchWithAuth<DeleteQuestionResponse>(`/assessment/exam-question/assessment-questions/${id}`, {
+    return fetchWithAuth<DeleteQuestionResponse>(`/assessment/exam-question/assessment-questions/${id}/delete`, {
       method: "DELETE",
     });
   },

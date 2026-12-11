@@ -125,13 +125,13 @@ async function fetchWithAuth<T>(
 }
 
 export const programRoomApi = {
-  // GET /users/:userId/programs/:programId
+ 
   async getRoomById(
     userId: string,
     programId: string
   ): Promise<ProgramRoomResponse> {
     return fetchWithAuth<ProgramRoomResponse>(
-      `/users/${userId}/programs/${programId}/main`,
+      `/programs/program/users/${userId}/programs/${programId}/main`,
       {
         method: "GET",
       },

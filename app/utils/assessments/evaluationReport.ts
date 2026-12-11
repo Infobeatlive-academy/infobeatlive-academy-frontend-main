@@ -138,7 +138,7 @@ export const evaluationReportApi = {
     data: UpdateReportInput
   ): Promise<SingleReportApiResponse> {
     return fetchWithAuth<SingleReportApiResponse>(
-      `/assessment/evaluation-report/assessment-reports/${id}`,
+      `/assessment/evaluation-report/assessment-reports/${id}/patch`,
       {
         method: "PATCH",
         body: JSON.stringify(data),
@@ -151,7 +151,7 @@ export const evaluationReportApi = {
    */
   async deleteReport(id: string): Promise<DeleteReportApiResponse> {
     return fetchWithAuth<DeleteReportApiResponse>(
-      `/assessment/evaluation-report/assessment-reports/${id}`,
+      `/assessment/evaluation-report/assessment-reports/${id}/delete`,
       {
         method: "DELETE",
       }

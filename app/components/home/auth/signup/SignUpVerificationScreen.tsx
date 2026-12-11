@@ -47,7 +47,7 @@ const SignUpVerificationScreen: React.FC = () => {
       const isAuthenticated = Cookies.get('isAuthenticated');
 
       if (isAuthenticated && userId && token) {
-       // router.push('/dashboard');
+       router.push('/dashboard/main');
       } 
       
       if (!isTimerActive) {
@@ -106,7 +106,7 @@ const SignUpVerificationScreen: React.FC = () => {
         setSuccess(response.message || 'OTP verified successfully!');
        
         setTimeout(() => {
-          router.replace('/dashboard/career-explorer');
+          router.replace('/dashboard/main');
         }, 100);
       } else {
         setError(response.error || 'Invalid OTP. Please try again.');
@@ -154,7 +154,7 @@ const SignUpVerificationScreen: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-white bg-gradient-to-br
+      <div className="min-h-screen flex items-center justify-center text-white bg-linear-to-br
        from-blue-600 to-purple-700">
         <LoadingSpinner size="large" message="Loading..." />
       </div>

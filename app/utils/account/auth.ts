@@ -13,15 +13,19 @@ export const setTokensAndUserId = (accessToken: string | null, refreshToken: str
     if (refreshToken) {
         Cookies.set('refreshToken', refreshToken, { expires: 7 });
     }
-};
+ };
 
-//  export const BASE_URL: string =  'http://localhost:8080/api';
+//  export const BASE_URL: string =  'http://localhost:8080/api'; 
 //  export const API_BASE_URL: string =  'http://localhost:8080/api';
 //  export const SOCKET_BASE_URL: string =  'http://localhost:8080';
  
- export const BASE_URL: string =  'https://api.infobeatlive.com/api';
- export const API_BASE_URL: string =  'https://api.infobeatlive.com/api';
- export const SOCKET_BASE_URL: string =  'https://api.infobeatlive.com'; 
+//  export const BASE_URL: string =  'https://api.infobeatlive.com/api';
+//  export const API_BASE_URL: string =  'https://api.infobeatlive.com/api';
+//  export const SOCKET_BASE_URL: string =  'https://api.infobeatlive.com'; 
+
+ export const BASE_URL: string =  'https://infobeatlive-backend.cloud.run/api';
+ export const API_BASE_URL: string =  'https://infobeatlive-backend.cloud.run/api';
+ export const SOCKET_BASE_URL: string =  'https://infobeatlive-backend.cloud.run'; 
 
  const api = axios.create({
     baseURL: BASE_URL,

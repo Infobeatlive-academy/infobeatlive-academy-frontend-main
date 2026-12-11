@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Bars3Icon, ArrowRightCircleIcon, UserCircleIcon, SunIcon, 
 MoonIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { useTheme } from '../../context/ThemeContext';
@@ -9,7 +9,6 @@ import { useRouter } from 'next/navigation';
 import { DownloadIcon, Mail, VideoIcon } from 'lucide-react';
 import Notifications from './settings/notifications';
 import { logout } from '@/app/utils/account/auth';
-import IsCreatingProgram from './settings/IsCreatingProgram';
 
 interface TopbarProps { onMenuToggle: () => void }
 
@@ -18,9 +17,20 @@ interface TopbarProps { onMenuToggle: () => void }
 
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  const userName = Cookies.get("userName");
   const userId = Cookies.get("userId");
   const accessToken = Cookies.get("accessToken");
+
+      useEffect(() => {
+        
+          const userId =  Cookies.get('userId');
+          const token = Cookies.get('accessToken');
+          const isAuthenticated = Cookies.get('isAuthenticated');
+    
+          if (!userId && !token && !isAuthenticated) {
+            router.push('/auth/signin');
+          } 
+        
+      }, []);
 
   const handleLogout = async () => {
       try {
@@ -29,16 +39,7 @@ interface TopbarProps { onMenuToggle: () => void }
       } catch (error:any) {
         console.error('Error during logout:', error.message);
       }
-    };
-
-  // const handleNotifications = async () => {
-  //     try {
-  //       //router.push('/notifications'); 
-  //     } catch (error:any) {
-  //       console.error('Error during logout:', error.message);
-  //     }
-  //   };
-               
+    };         
 
   return (
     <header className={`sticky top-0 z-30 p-2 -mb-6 sm:p-3.5 flex items-center justify-between shado

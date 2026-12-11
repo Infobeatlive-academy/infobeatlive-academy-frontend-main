@@ -20,11 +20,6 @@ import { TopicsOverView } from './TopicsOverviewModel';
 import { ExamsOverviewModal } from './ExamsOverViewModel';
 import IsCreatingTopic from '../settings/CreatingTopic';
 
-// interface LectureRoomPageProps {
-//   programId?: string;
-// }
-// { programId: propProgramId }: LectureRoomPageProps
-
 export interface StagedQuestion {
   text: string;
   audioBlobUrl?: string | null;

@@ -5,6 +5,7 @@ import { PlayIcon,  DocumentTextIcon, BuildingLibraryIcon } from '@heroicons/rea
 import { type Program } from '@/app/utils/programs/programApi';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { Loader2Icon } from 'lucide-react';
 
 interface EnrolledProgramCardProps {
   program: Program;
@@ -94,7 +95,7 @@ export const EnrolledProgramCard: React.FC<EnrolledProgramCardProps> = ({ progra
                 {program.completedLectures} / {program.totalLectures} Lectures
               </span>
               <span>
-                Enrollment Date: <strong>{program.enrollmentDate}</strong>
+                Enrollment Date: <strong>{new Date(program.enrollmentDate).toLocaleDateString()}</strong>
               </span>
             </div>
           </div>
@@ -103,12 +104,19 @@ export const EnrolledProgramCard: React.FC<EnrolledProgramCardProps> = ({ progra
         {/* <Link href={`/dashboard/academy/classroom/lecture/${program.id}`}> </Link> */}
         <div className="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-800/60">
     
-          <button onClick={handlePrograms}
+        {program.status === 'pending' ?
+          (<button disabled
+          type="button" className="py-2.5 cursor-not-allowed px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400
+           text-zinc-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
+            <Loader2Icon className="w-3.5 h-3.5 fill-curren animate-spin" />
+            <span>Creating...</span>
+          </button>):
+          (<button onClick={handlePrograms}
           type="button" className="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400
            text-zinc-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
             <PlayIcon className="w-3.5 h-3.5 fill-current" />
             <span>Lectures</span>
-          </button>
+          </button>)}
 
           <button type="button" className={`py-2.5 px-3 rounded-xl border font-bold text-xs flex items-center 
               justify-center gap-1.5 transition-all ${  isDark

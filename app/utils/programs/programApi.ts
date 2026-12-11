@@ -189,7 +189,7 @@ export const programApi = {
     payload: CreateProgramPayload
   ): Promise<ProgramSingleResponse> {
     return fetchWithAuth<ProgramSingleResponse>(
-      `/users/${userId}/programs`,
+      `/programs/program/users/${userId}/programs/create`,
       {
         method: "POST",
         body: JSON.stringify(payload),
@@ -205,7 +205,7 @@ export const programApi = {
   ): Promise<ProgramListResponse> {
     const qs = buildProgramsQueryString(params);
     return fetchWithAuth<ProgramListResponse>(
-      `/users/${userId}/programs${qs}`,
+      `/programs/program/users/${userId}/programs/get-by-user-id${qs}`,
       {
         method: "GET",
       },
@@ -219,7 +219,7 @@ export const programApi = {
     programId: string
   ): Promise<ProgramSingleResponse> {
     return fetchWithAuth<ProgramSingleResponse>(
-      `/users/${userId}/programs/${programId}`,
+      `/programs/program/users/${userId}/programs/${programId}/get-by-id`,
       {
         method: "GET",
       },
@@ -234,7 +234,7 @@ export const programApi = {
     payload: UpdateProgramPayload
   ): Promise<ProgramSingleResponse> {
     return fetchWithAuth<ProgramSingleResponse>(
-      `/users/${userId}/programs/${programId}`,
+      `/programs/program/users/${userId}/programs/${programId}/patch`,
       {
         method: "PATCH",
         body: JSON.stringify(payload),
@@ -249,7 +249,7 @@ export const programApi = {
     programId: string
   ): Promise<ProgramDeleteResponse> {
     return fetchWithAuth<ProgramDeleteResponse>(
-      `/users/${userId}/programs/${programId}`,
+      `/programs/program/users/${userId}/programs/${programId}/delete`,
       {
         method: "DELETE",
       },

@@ -104,7 +104,7 @@ export const semesterApi = {
     payload: CreateSemesterPayload
   ): Promise<SemesterSingleResponse> {
     return fetchWithAuth<SemesterSingleResponse>(
-      `/programs/${programId}/semesters`,
+      `/programs/semester/programs/${programId}/semesters/create`,
       {
         method: "POST",
         body: JSON.stringify(payload),
@@ -115,7 +115,7 @@ export const semesterApi = {
   // POST /programs/:programId/semesters/generate
   async generate(programId: string): Promise<RegenerateSemestersResponse> {
     return fetchWithAuth<RegenerateSemestersResponse>(
-      `/programs/${programId}/semesters/generate`,
+      `/programs/semester/programs/${programId}/semesters/generate`,
       {
         method: "POST",
       }
@@ -125,7 +125,7 @@ export const semesterApi = {
   // GET /programs/:programId/semesters
   async getAllByProgram(programId: string): Promise<SemesterListResponse> {
     return fetchWithAuth<SemesterListResponse>(
-      `/programs/${programId}/semesters`,
+      `/programs/semester/programs/${programId}/semesters/get-by-program`,
       {
         method: "GET",
       }
@@ -138,7 +138,7 @@ export const semesterApi = {
     semesterId: string
   ): Promise<SemesterSingleResponse> {
     return fetchWithAuth<SemesterSingleResponse>(
-      `/programs/${programId}/semesters/${semesterId}`,
+      `/programs/semester/programs/${programId}/semesters/${semesterId}/get-by-id`,
       {
         method: "GET",
       }
@@ -152,7 +152,7 @@ export const semesterApi = {
     payload: UpdateSemesterPayload
   ): Promise<SemesterSingleResponse> {
     return fetchWithAuth<SemesterSingleResponse>(
-      `/programs/${programId}/semesters/${semesterId}`,
+      `/programs/semester/programs/${programId}/semesters/${semesterId}/patch`,
       {
         method: "PATCH",
         body: JSON.stringify(payload),
@@ -166,7 +166,7 @@ export const semesterApi = {
     semesterId: string
   ): Promise<SemesterDeleteResponse> {
     return fetchWithAuth<SemesterDeleteResponse>(
-      `/programs/${programId}/semesters/${semesterId}`,
+      `/programs/semester/programs/${programId}/semesters/${semesterId}/delete`,
       {
         method: "DELETE",
       }

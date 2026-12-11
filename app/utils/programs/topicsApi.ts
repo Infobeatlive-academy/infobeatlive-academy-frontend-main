@@ -239,7 +239,7 @@ export const topicsApi = {
     lectureId: string
   ): Promise<TopicGenerateResponse> {
     return fetchWithAuth<TopicGenerateResponse>(
-      `/programs/${programId}/lectures/${lectureId}/topics/generate`,
+      `/programs/topics/programs/${programId}/lectures/${lectureId}/topics/generate`,
       {
         method: "POST",
       }
@@ -252,7 +252,7 @@ export const topicsApi = {
     payload: any
   ): Promise<TopicGenerateResponse> {
     return fetchWithAuth<TopicGenerateResponse>(
-      `/programs/${programId}/lectures/${lectureId}/topics/generate/one`,
+      `/programs/topics/programs/${programId}/lectures/${lectureId}/topics/generate/one`,
       {
         method: "POST",
         body: JSON.stringify(payload),
@@ -267,7 +267,7 @@ export const topicsApi = {
     payload: CreateTopicPayload
   ): Promise<TopicSingleResponse> {
     return fetchWithAuth<TopicSingleResponse>(
-      `/programs/${programId}/lectures/${lectureId}/topics`,
+      `/programs/topics/programs/${programId}/lectures/${lectureId}/topics/create`,
       {
         method: "POST",
         body: JSON.stringify(payload),
@@ -283,7 +283,7 @@ export const topicsApi = {
   ): Promise<TopicListResponse> {
     const qs = buildTopicsQueryString(params);
     return fetchWithAuth<TopicListResponse>(
-      `/programs/${programId}/lectures/${lectureId}/topics${qs}`,
+      `/programs/topics/programs/${programId}/lectures/${lectureId}/topics/get-by-lecture${qs}`,
       {
         method: "GET",
       }
@@ -297,7 +297,7 @@ export const topicsApi = {
     topicId: string
   ): Promise<TopicSingleResponse> {
     return fetchWithAuth<TopicSingleResponse>(
-      `/programs/${programId}/lectures/${lectureId}/topics/${topicId}`,
+      `/programs/topics/programs/${programId}/lectures/${lectureId}/topics/${topicId}/get-by-id`,
       {
         method: "GET",
       }
@@ -312,7 +312,7 @@ export const topicsApi = {
     payload: UpdateTopicPayload
   ): Promise<TopicSingleResponse> {
     return fetchWithAuth<TopicSingleResponse>(
-      `/programs/${programId}/lectures/${lectureId}/topics/${topicId}`,
+      `/programs/topics/programs/${programId}/lectures/${lectureId}/topics/${topicId}/patch`,
       {
         method: "PATCH",
         body: JSON.stringify(payload),
@@ -327,7 +327,7 @@ export const topicsApi = {
     topicId: string
   ): Promise<TopicDeleteResponse> {
     return fetchWithAuth<TopicDeleteResponse>(
-      `/programs/${programId}/lectures/${lectureId}/topics/${topicId}`,
+      `/programs/topics/programs/${programId}/lectures/${lectureId}/topics/${topicId}/delete`,
       {
         method: "DELETE",
       }

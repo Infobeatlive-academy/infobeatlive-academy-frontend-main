@@ -126,7 +126,7 @@ export const userResponseApi = {
    */
   async getResponseById(id: string): Promise<SingleResponseApiResponse> {
     return fetchWithAuth<SingleResponseApiResponse>(
-      `/assessment/user-response/assessment-responses/${id}`,
+      `/assessment/user-response/assessment-responses/${id}/get-by-id`,
       {
         method: "GET",
       }
@@ -141,7 +141,7 @@ export const userResponseApi = {
     data: UpdateUserResponseInput
   ): Promise<SingleResponseApiResponse> {
     return fetchWithAuth<SingleResponseApiResponse>(
-      `/assessment/user-response/assessment-responses/${id}`,
+      `/assessment/user-response/assessment-responses/${id}/patch`,
       {
         method: "PATCH",
         body: JSON.stringify(data),
@@ -154,7 +154,7 @@ export const userResponseApi = {
    */
   async deleteResponse(id: string): Promise<DeleteResponseApiResponse> {
     return fetchWithAuth<DeleteResponseApiResponse>(
-      `/assessment/user-response/assessment-responses/${id}`,
+      `/assessment/user-response/assessment-responses/${id}/delete`,
       {
         method: "DELETE",
       }

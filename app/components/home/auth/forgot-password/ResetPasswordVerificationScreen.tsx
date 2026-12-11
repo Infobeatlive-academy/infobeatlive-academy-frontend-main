@@ -50,7 +50,7 @@ const ResetPasswordVerificationScreen: React.FC = () => {
       const isAuthenticated = Cookies.get('isAuthenticated');
 
       if (isAuthenticated && userId && token) {
-       // router.push('/dashboard');
+       router.push('/dashboard/main');
       } 
       
       if (!isTimerActive) {
@@ -160,7 +160,7 @@ const ResetPasswordVerificationScreen: React.FC = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center
-       text-white bg-gradient-to-br from-blue-600 to-purple-700">
+       text-white bg-linear-to-br from-blue-600 to-purple-700">
         <LoadingSpinner size="large" message="Loading..." />
       </div>
     );

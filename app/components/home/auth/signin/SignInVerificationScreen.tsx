@@ -44,7 +44,7 @@ const InnerSignInVerificationScreen: React.FC = () => {
       const isAuthenticated = Cookies.get('isAuthenticated');
 
       if (isAuthenticated && userId && token) {
-       // router.push('/dashboard');
+       router.push('/dashboard/main');
       }
 
       if (!isTimerActive) {
@@ -102,7 +102,7 @@ const InnerSignInVerificationScreen: React.FC = () => {
       if (response.success) {
         setSuccess(response.message || 'OTP verified successfully!');
         setTimeout(() => {
-          router.replace('/dashboard');
+          router.replace('/dashboard/main');
         }, 100);
       } else {
         setError(response.error || 'Invalid OTP. Please try again.');
