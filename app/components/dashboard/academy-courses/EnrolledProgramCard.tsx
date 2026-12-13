@@ -41,17 +41,17 @@ export const EnrolledProgramCard: React.FC<EnrolledProgramCardProps> = ({ progra
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
               {/* <span>{program.countryFlag}</span> */}
-              <span>{program.level}</span>
+              <span>{program.programType}</span>
             </span>
 
             <span
               className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase border ${
                 program.status.toLowerCase() === 'completed'
                   ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                  : 'bg-purple-500/10 text-purple-400 border-purple-500/20'
+                  : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
               }`}
             >
-              {program.status.replace('_', ' ')}
+              {program.level.replace('_', ' ')}
             </span>
           </div>
 

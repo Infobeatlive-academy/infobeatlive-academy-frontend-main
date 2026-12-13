@@ -4,7 +4,6 @@ import { useTheme } from '@/app/context/ThemeContext';
 import {
   topicsApi,
   type TopicContentJson,
-  type TopicContentDisplayBlock,
 } from '@/app/utils/programs/topicsApi';
 import type {
   LectureRecord,
@@ -68,6 +67,7 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
   const completionTriggeredRef = useRef<boolean>(false);
 
   const [currentSecond, setCurrentSecond] = useState<number>(0);
+  const [actualAudioDurationSec, setActualAudioDurationSec] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isMarkingComplete, setIsMarkingComplete] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -84,13 +84,25 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
     return activeTopic.content as TopicContentJson;
   }, [activeTopic]);
 
-  const totalDurationSec = useMemo(() => {
+  const fallbackDurationSec = useMemo(() => {
     if (parsedContent?.totalDurationSeconds && parsedContent.totalDurationSeconds > 0) {
       return parsedContent.totalDurationSeconds;
     }
     const mins = Number(String(activeTopic?.duration ?? '5').match(/\d+/)?.[0] ?? 5);
     return Math.max(30, mins * 60);
   }, [parsedContent, activeTopic?.duration]);
+
+  const displayDurationSec = useMemo(() => {
+    if (
+      activeTopic?.audioUrl &&
+      actualAudioDurationSec !== null &&
+      Number.isFinite(actualAudioDurationSec) &&
+      actualAudioDurationSec > 0
+    ) {
+      return actualAudioDurationSec;
+    }
+    return fallbackDurationSec;
+  }, [activeTopic?.audioUrl, actualAudioDurationSec, fallbackDurationSec]);
 
   const programId = roomData?.id ?? activeLecture?.programId ?? '';
   const lectureId = activeTopic?.lectureId ?? activeLecture?.id ?? '';
@@ -125,6 +137,7 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
   // Reset per-topic playback & completion guard when topic changes
   useEffect(() => {
     setCurrentSecond(0);
+    setActualAudioDurationSec(null);
     setIsPlaying(false);
     setStatusMessage(null);
     lastScrolledKeyRef.current = null;
@@ -137,7 +150,7 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
     }
   }, [activeTopic?.id, onLectureStatusChange]);
 
-  // Fallback timer when no audioUrl is present or when audio element is not loaded
+  // Fallback timer when no audioUrl is present or audio element isn't loaded
   useEffect(() => {
     if (!isPlaying || !activeTopic) return;
     if (activeTopic.audioUrl && audioRef.current) return;
@@ -145,18 +158,18 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
     const timer = setInterval(() => {
       setCurrentSecond((prev) => {
         const next = prev + 1;
-        if (next >= totalDurationSec) {
+        if (next >= displayDurationSec) {
           setIsPlaying(false);
           onLectureStatusChange?.(false);
           markTopicCompleted();
-          return totalDurationSec;
+          return displayDurationSec;
         }
         return next;
       });
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isPlaying, activeTopic, totalDurationSec, markTopicCompleted, onLectureStatusChange]);
+  }, [isPlaying, activeTopic, displayDurationSec, markTopicCompleted, onLectureStatusChange]);
 
   const togglePlayPause = async () => {
     if (!activeTopic) return;
@@ -182,74 +195,80 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
     }
   };
 
+  const handleAudioLoadedMetadata = () => {
+    if (!audioRef.current) return;
+    const dur = audioRef.current.duration;
+    if (Number.isFinite(dur) && dur > 0) {
+      setActualAudioDurationSec(dur);
+    }
+  };
+
   const handleAudioTimeUpdate = () => {
     if (!audioRef.current) return;
     setCurrentSecond(audioRef.current.currentTime);
+    if (
+      actualAudioDurationSec === null &&
+      Number.isFinite(audioRef.current.duration) &&
+      audioRef.current.duration > 0
+    ) {
+      setActualAudioDurationSec(audioRef.current.duration);
+    }
   };
 
   const handleAudioEnded = () => {
+    const finalDuration =
+      audioRef.current &&
+      Number.isFinite(audioRef.current.duration) &&
+      audioRef.current.duration > 0
+        ? audioRef.current.duration
+        : displayDurationSec;
+
+    setActualAudioDurationSec(finalDuration);
     setIsPlaying(false);
     onLectureStatusChange?.(false);
-    setCurrentSecond(totalDurationSec);
+    setCurrentSecond(finalDuration);
     markTopicCompleted();
   };
 
-  // Determine which sections are visible (currentSecond >= startSecond) and which is currently active
-  const { visibleKeys, activeKey } = useMemo(() => {
-    if (!parsedContent) {
-      return { visibleKeys: new Set<TimelineSegmentKey>(['header']), activeKey: 'header' as TimelineSegmentKey };
+  // All sections are visible at once; highlight the section corresponding to playback progress
+  const { orderedKeys, activeKey } = useMemo(() => {
+    const keys: TimelineSegmentKey[] = ['header'];
+    const hasMedia = Boolean(activeTopic?.imageUrl || activeTopic?.videoUrl);
+    if (hasMedia) {
+      keys.push('media');
     }
 
-    const visible = new Set<TimelineSegmentKey>();
-    let currentActive: TimelineSegmentKey | null = null;
-
-    const { headerTiming, imageTiming, blocks } = parsedContent;
-
-    if (currentSecond >= headerTiming.startSecond) {
-      visible.add('header');
-      if (currentSecond <= headerTiming.endSecond) {
-        currentActive = 'header';
-      }
-    }
-
-    if (
-      imageTiming &&
-      (activeTopic?.imageUrl || activeTopic?.videoUrl) &&
-      currentSecond >= imageTiming.startSecond
-    ) {
-      visible.add('media');
-      if (currentSecond <= imageTiming.endSecond) {
-        currentActive = 'media';
-      }
-    }
-
-    blocks.forEach((blk, idx) => {
-      const key: TimelineSegmentKey = `block-${idx}`;
-      if (currentSecond >= blk.startSecond) {
-        visible.add(key);
-        if (currentSecond <= blk.endSecond) {
-          currentActive = key;
-        }
-      }
+    const blocks = parsedContent?.blocks ?? [];
+    blocks.forEach((_, idx) => {
+      keys.push(`block-${idx}`);
     });
 
-    if (!currentActive) {
-      const ordered = Array.from(visible);
-      currentActive = ordered[ordered.length - 1] ?? 'header';
+    if (keys.length === 1) {
+      return { orderedKeys: keys, activeKey: 'header' as TimelineSegmentKey };
     }
 
-    return { visibleKeys: visible, activeKey: currentActive };
-  }, [parsedContent, currentSecond, activeTopic?.imageUrl, activeTopic?.videoUrl]);
+    const effectiveDuration = Math.max(1, displayDurationSec);
+    const progressRatio = Math.min(0.9999, Math.max(0, currentSecond / effectiveDuration));
+    const activeIndex = Math.min(
+      keys.length - 1,
+      Math.floor(progressRatio * keys.length)
+    );
 
-  // Smoothly scroll the newly active section into the middle of the screen
+    return {
+      orderedKeys: keys,
+      activeKey: keys[activeIndex] ?? 'header',
+    };
+  }, [parsedContent, currentSecond, displayDurationSec, activeTopic?.imageUrl, activeTopic?.videoUrl]);
+
+  // Smoothly scroll to follow along while playing as the active section advances
   useEffect(() => {
-    if (!activeKey || lastScrolledKeyRef.current === activeKey) return;
+    if (!isPlaying || !activeKey || lastScrolledKeyRef.current === activeKey) return;
     const targetEl = sectionRefs.current[activeKey];
     if (targetEl) {
       lastScrolledKeyRef.current = activeKey;
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  }, [activeKey]);
+  }, [isPlaying, activeKey, orderedKeys]);
 
   const setSectionRef = (key: string) => (el: HTMLDivElement | null) => {
     sectionRefs.current[key] = el;
@@ -268,12 +287,14 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
           <SparklesIcon className="w-8 h-8 text-emerald-400 mx-auto" />
           <p className="text-sm font-bold">No Topic Selected</p>
           <p className="text-xs text-zinc-500">
-            Select a topic from the sidebar to start timed audio-synced lecture playback.
+            Select a topic from the sidebar to listen and follow along with the lecture.
           </p>
         </div>
       </div>
     );
   }
+
+  const hasMediaSection = Boolean(activeTopic.imageUrl || activeTopic.videoUrl);
 
   return (
     <div
@@ -284,9 +305,9 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
           : 'bg-zinc-50 border-zinc-300 text-zinc-800'
       }`}
     >
-      {/* Sticky Lecture Audio & Sync Control Bar */}
+      {/* Sticky Lecture Audio & Follow-Along Control Bar */}
       <div
-        className={`sticky top-0 z-20 p-3.5 sm:p-4 rounded-2xl border backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg ${
+        className={`stick top-0 z-20 p-3.5 sm:p-4 rounded-2xl border backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg ${
           isDark
             ? 'bg-zinc-900/95 border-zinc-700'
             : 'bg-white/95 border-zinc-300'
@@ -297,6 +318,8 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
             ref={audioRef}
             src={activeTopic.audioUrl}
             preload="metadata"
+            onLoadedMetadata={handleAudioLoadedMetadata}
+            onDurationChange={handleAudioLoadedMetadata}
             onTimeUpdate={handleAudioTimeUpdate}
             onEnded={handleAudioEnded}
             onPlay={() => {
@@ -328,7 +351,7 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
             <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase font-extrabold text-emerald-400">
               <SpeakerWaveIcon className="w-3.5 h-3.5 shrink-0" />
               <span>
-                {activeTopic.audioUrl ? 'Narrated Audio Stream' : 'Timed Pacing Stream'}
+                {activeTopic.audioUrl ? 'Narrated Audio Stream' : 'Lecture Stream'}
               </span>
             </div>
             <p className="text-xs sm:text-sm font-bold truncate">
@@ -339,7 +362,7 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
 
         <div className="flex items-center justify-between sm:justify-end gap-3">
           <span className="text-xs font-mono font-bold text-zinc-400">
-            {formatClock(currentSecond)} / {formatClock(totalDurationSec)}
+            {formatClock(currentSecond)} / {formatClock(displayDurationSec)}
           </span>
 
           <button
@@ -376,19 +399,17 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
         </div>
       )}
 
-      {/* Timed Content Stack — Reveals Piece by Piece Without Hiding Earlier Sections */}
+      {/* Full Content Visible — User Can Read/Scroll Freely or Follow Along */}
       {parsedContent ? (
         <div className="space-y-6 pb-16">
-          {visibleKeys.has('header') && (
-            <TopicHeaderSection
-              headerTiming={parsedContent.headerTiming}
-              isDark={isDark}
-              isActive={activeKey === 'header'}
-              sectionRef={setSectionRef('header')}
-            />
-          )}
+          <TopicHeaderSection
+            headerTiming={parsedContent.headerTiming}
+            isDark={isDark}
+            isActive={activeKey === 'header'}
+            sectionRef={setSectionRef('header')}
+          />
 
-          {visibleKeys.has('media') && (
+          {hasMediaSection && (
             <TopicMediaSection
               imageUrl={activeTopic.imageUrl}
               videoUrl={activeTopic.videoUrl}
@@ -401,7 +422,6 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
 
           {parsedContent.blocks.map((block, idx) => {
             const key: TimelineSegmentKey = `block-${idx}`;
-            if (!visibleKeys.has(key)) return null;
             const isActive = activeKey === key;
 
             switch (block.display) {
@@ -477,5 +497,3 @@ export const TopicLecturePanel: React.FC<TextualLecturePanelProps> = ({
     </div>
   );
 };
-
-

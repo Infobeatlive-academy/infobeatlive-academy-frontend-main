@@ -120,7 +120,7 @@ const TYPE_CONFIGS: Record<ProgramType, TypeConfig> = {
     sectionTitle: 'COURSE CURRICULUM CONFIGURATION',
     subjectLabel: 'Professional Course You Want Learn (only one)*',
     subjectPlaceholder:
-      'e.g. Full-Stack Web Development',
+      'e.g Data Structure And Algorithms Mastery',
     purposeLabel: 'Write a short study purpose *',
     purposePlaceholder:
       'e.g. Transition into a production engineering role and ship real-world projects',
@@ -170,9 +170,9 @@ const TYPE_CONFIGS: Record<ProgramType, TypeConfig> = {
   },
   LIBRARY: {
     sectionTitle: 'LIBRARY BOOK STUDY CONFIGURATION',
-    subjectLabel: 'Book Title or Reference Work *',
+    subjectLabel: 'Book Name or Title (Public Book)*',
     subjectPlaceholder:
-      'e.g. Designing Data-Intensive Applications',
+      'Book Name Here',
     purposeLabel: 'Write a short study purpose *',
     purposePlaceholder:
       'e.g. Master core chapters with chapter exams or cross-reference arguments and sources',

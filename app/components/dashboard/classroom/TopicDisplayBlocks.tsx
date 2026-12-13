@@ -99,7 +99,7 @@ const SectionFrame: React.FC<SectionFrameProps> = ({
           </span>
         </div>
         <span className="text-[11px] font-mono text-zinc-400 shrink-0">
-          {formatSecondsWindow(startSecond, endSecond)}
+          {/* {formatSecondsWindow(startSecond, endSecond)} */}
         </span>
       </div>
       {children}
@@ -307,7 +307,7 @@ export const DocumentBlockView: React.FC<{
         )}
 
         {doc.footer && (
-          <div className="pt-3 border-t border-zinc-800 text-[11px] font-mono text-zinc-400">
+          <div className="pt-3 border-t border-zinc-800 text-[11px] font-bold">
             {doc.footer}
           </div>
         )}

@@ -35,6 +35,7 @@ export default function ExamPracticePage() {
       // ✅ Check cache first
       if (typeof window !== 'undefined') {
         const cached = localStorage.getItem(storageKey);
+        console.log('response one 1', cached)
 
         if (cached) {
           const sessionData = JSON.parse(cached);
@@ -46,6 +47,7 @@ export default function ExamPracticePage() {
 
       // ❌ Fetch API
       const response = await examSessionApi.getSessionById(examId);
+      console.log('response two 1', response);
 
       if (!response.success || !response.data) {
         throw new Error(`Exam session '${examId}' was not found.`);

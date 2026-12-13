@@ -198,13 +198,15 @@ export const ExamsOverviewModal: React.FC<ExamsOverviewModalProps> = ({
                     </div>
 
                     {canTakeExam ? (
+                    <button>
                       <Link
                         href={`/dashboard/assessments/exams/${exam.id}`}
                         target={"_blank"}
                         rel={"noopener noreferrer"}
                         onClick={onClose}
-                        className="w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all bg-emerald-500 hover:bg-emerald-400 text-zinc-950 shadow-lg"
-                      >
+                        className="w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center 
+                        justify-center gap-2 transition-all bg-emerald-500 hover:bg-emerald-400
+                        text-zinc-950 shadow-lg">
                         <ArrowRightCircleIcon className="w-4 h-4 shrink-0" />
                         <span>
                           {isInProgress
@@ -212,11 +214,14 @@ export const ExamsOverviewModal: React.FC<ExamsOverviewModalProps> = ({
                             : 'Start Semester Examination'}
                         </span>
                       </Link>
+                    </button>
+
                     ) : (
                       <button
                         type="button"
                         disabled
-                        className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 cursor-not-allowed opacity-70 ${
+                        className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center 
+                        justify-center gap-2 cursor-not-allowed opacity-70 ${
                           isDark
                             ? 'bg-zinc-800 text-zinc-400'
                             : 'bg-zinc-200 text-zinc-600'

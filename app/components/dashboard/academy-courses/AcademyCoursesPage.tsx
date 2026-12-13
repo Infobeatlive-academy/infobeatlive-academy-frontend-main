@@ -180,15 +180,15 @@ export default function AcademyCoursesPage() {
                   className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border 
                 border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wide"
                 >
-                  <SparklesIcon className="w-4 h-4" /> InfoBeatLive AI Faculty Of
-                  Programs
+                  <SparklesIcon className="w-4 h-4" /> 
+                  InfoBeatLive AI Faculty Of Programs 
                 </div>
                 <h1
                   className={`text-xl sm:text-3xl tracking-tight ${
                     isDark ? 'text-zinc-100' : 'text-zinc-900'
                   }`}
                 >
-                  Academic Study Programs & Subjects
+                  Academic Study Programs & Courses 
                 </h1>
                 <p
                   className={`text-sm max-w-2xl ${
