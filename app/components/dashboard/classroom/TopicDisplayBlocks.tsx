@@ -273,16 +273,22 @@ export const DocumentBlockView: React.FC<{
           {doc.subtitle && (
             <p className="text-xs font-semibold text-sky-400">{doc.subtitle}</p>
           )}
-          {doc.underline && (
+          {/* {doc.underline && (
             <p className="text-xs underline decoration-emerald-500 underline-offset-4 text-zinc-400">
               {doc.underline}
             </p>
-          )}
+          )} */}
         </div>
 
         {doc.description && (
           <p className="text-xs sm:text-sm leading-relaxed">{doc.description}</p>
         )}
+
+          {doc.underline && (
+            <p className="text-xs underline decoration-emerald-500 underline-offset-4 text-zinc-400">
+              {doc.underline}
+            </p>
+          )}
 
         {doc.text && (
           <p className="text-xs sm:text-sm font-serif leading-relaxed whitespace-pre-line">

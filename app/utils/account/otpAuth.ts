@@ -40,7 +40,6 @@ export interface OtpResponse {
     accessToken?: string;
     userId?: string;
     error?: string;
-    companyId?:string
 }
 
 export interface ApiResponse {
@@ -57,7 +56,7 @@ export interface ApiResponse {
 }
 
 const handleAuthResponse = (response: OtpResponse): void => {
-  const { message, error, accessToken, userId, companyId } = response;
+  const { message, error, accessToken, userId } = response;
 
 
   if (message) {
@@ -65,7 +64,7 @@ const handleAuthResponse = (response: OtpResponse): void => {
 
     const now = new Date().toISOString();
 
-    if (accessToken && userId && companyId) {
+    if (accessToken && userId) {
       Cookies.set('accessToken', accessToken, { path: '/', expires: 7 }); 
       Cookies.set('userId', userId, { path: '/', expires: 7 });
       Cookies.set('isAuthenticated', 'true', { path: '/', expires: 7 });

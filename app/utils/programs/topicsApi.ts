@@ -187,15 +187,20 @@ async function fetchWithAuth<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const token = getAccessToken();
+  const token = await getAccessToken();
 
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...options.headers,
+    ...(options.headers as Record<string, string> | undefined),
   };
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+  if (options.body === undefined || options.body === null) {
+    delete headers["Content-Type"];
+  }
+
+  const url = `${API_BASE_URL}${endpoint}`;
+  const response = await fetch(url, {
     ...options,
     headers,
   });
@@ -204,12 +209,24 @@ async function fetchWithAuth<T>(
     return { success: true } as unknown as T;
   }
 
-  const data = await response.json();
+  const rawText = await response.text();
+  let data: any = null;
 
-  if (!response.ok || data.status === "error" || data.success === false) {
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      const snippet = rawText.trim().replace(/\s+/g, " ").slice(0, 140);
+      throw new Error(
+        `Non-JSON response (HTTP ${response.status}) from ${url}: ${snippet}`
+      );
+    }
+  }
+
+  if (!response.ok || data?.status === "error" || data?.success === false) {
     const errorMessage =
-      data.error ||
-      data.message ||
+      data?.error ||
+      data?.message ||
       `Request failed with status ${response.status}`;
     throw new Error(errorMessage);
   }
@@ -304,7 +321,6 @@ export const topicsApi = {
     );
   },
 
-  // PATCH /programs/:programId/lectures/:lectureId/topics/:topicId
   async update(
     programId: string,
     lectureId: string,

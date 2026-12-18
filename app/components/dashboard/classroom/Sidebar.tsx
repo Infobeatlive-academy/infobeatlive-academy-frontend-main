@@ -162,7 +162,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   );
 
   const isLectureCompleted = Boolean(
-    activeLecture?.isCompleted || activeLecture?.status === 'completed'
+    activeLecture?.status === 'completed'
   );
 
   useEffect(() => {
@@ -362,9 +362,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCompletionModalOpen(true)}
-                className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition-colors"
+                className="px-2 py-0.5 rounded-full text-[9px] 
+                font-black uppercase bg-emerald-500 text-zinc-50 hover:bg-emerald-400 transition-colors"
               >
-                Finish Lecture
+                Finish 
               </button>
              )} 
           </div>

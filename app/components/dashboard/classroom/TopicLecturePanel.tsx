@@ -1,15 +1,8 @@
 'use client';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useTheme } from '@/app/context/ThemeContext';
-import {
-  topicsApi,
-  type TopicContentJson,
-} from '@/app/utils/programs/topicsApi';
-import type {
-  LectureRecord,
-  ProgramRoomData,
-  TopicRecord,
-} from '@/app/utils/programs/programRoomApi';
+import { topicsApi, type TopicContentJson,} from '@/app/utils/programs/topicsApi';
+import type { LectureRecord,  ProgramRoomData, TopicRecord } from '@/app/utils/programs/programRoomApi';
 import {
   TopicHeaderSection,
   TopicMediaSection,

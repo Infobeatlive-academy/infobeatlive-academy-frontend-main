@@ -100,7 +100,7 @@ export const PricingSection: React.FC<PricingSectionProps> = () => {
   const handleCheckout = async (tier: PricingTier) => {
     // Handle Free Tier locally
     if (tier.priceMonthly === 0 && tier.priceAnnual === 0) {
-      window.location.href = '/dashboard';
+      window.location.href = '/dashboard/main';
       return;
     }
 

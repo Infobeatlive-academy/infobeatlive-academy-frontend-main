@@ -34,7 +34,7 @@ export const LectureHeader: React.FC<LectureHeaderProps> = ({
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
 
-  const isValid = roomData?.programType === 'RESEARCH' || 'CONSULTATION';
+  const isValid = roomData?.programType === 'RESEARCH' || roomData?.programType === 'CONSULTATION';
 
   return (
     <header className={`sticky top-0 z-30 px-3 py-3 border-b backdrop-blur-xl transition-colors ${
@@ -95,7 +95,7 @@ export const LectureHeader: React.FC<LectureHeaderProps> = ({
           </button>
           
           {/* Icon 3: Course Overview & Topics */}
-          {/* {!isValid && */}
+          {!isValid &&
           <button
             onClick={onOpenExamOverview}
             title="Syllabus & Course Structure"
@@ -108,7 +108,7 @@ export const LectureHeader: React.FC<LectureHeaderProps> = ({
             <BrainCircuit className="w-4 h-4 text-emerald-400" />
             <span className="hidden lg:inline">Exams</span>
           </button>
-          {/* } */}
+           } 
 
           {/* Icon 4: Ask Question / Queue */}
           <button

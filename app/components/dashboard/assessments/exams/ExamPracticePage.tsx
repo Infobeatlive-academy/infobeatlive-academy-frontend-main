@@ -33,17 +33,16 @@ export default function ExamPracticePage() {
 
     try {
       // ✅ Check cache first
-      if (typeof window !== 'undefined') {
-        const cached = localStorage.getItem(storageKey);
-        console.log('response one 1', cached)
+      // if (typeof window !== 'undefined') {
+      //   const cached = localStorage.getItem(storageKey);
 
-        if (cached) {
-          const sessionData = JSON.parse(cached);
-          setSession(sessionData);
-          setLoading(false);
-          return;
-        }
-      }
+      //   if (cached) {
+      //     const sessionData = JSON.parse(cached);
+      //     setSession(sessionData);
+      //     setLoading(false);
+      //     return;
+      //   }
+      // }
 
       // ❌ Fetch API
       const response = await examSessionApi.getSessionById(examId);
@@ -55,14 +54,14 @@ export default function ExamPracticePage() {
 
       const sessionData = response.data;
      
-      // Auto transition
-      if (sessionData.status === 'GENERATED') {
-        await examSessionApi.updateSession(sessionData.id, {
-          status: 'IN_PROGRESS',
-          startedAt: new Date(),
-        });
-        sessionData.status = 'IN_PROGRESS';
-      }
+      // Auto transition GENERATED
+      // if (sessionData.status === 'IN_PROGRESS') {
+      //   await examSessionApi.updateSession(sessionData.id, {
+      //     status: 'GENERATED',
+      //     startedAt: new Date(),
+      //   });
+      //   sessionData.status = 'GENERATED';
+      // }
 
       setSession(sessionData);
 

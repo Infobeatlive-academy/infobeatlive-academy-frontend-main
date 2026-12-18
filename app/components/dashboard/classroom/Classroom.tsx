@@ -240,6 +240,7 @@ export default function LectureRoomPage() {
         isOpen={isOverviewOpen}
         onClose={() => setIsOverviewOpen(false)}
         roomData={roomData}
+        onRefreshRoom={fetchRoomData}
       />
 
       <TopicsOverView

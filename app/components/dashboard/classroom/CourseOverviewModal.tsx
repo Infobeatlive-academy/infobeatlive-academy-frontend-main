@@ -1,5 +1,5 @@
 'use client';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTheme } from '@/app/context/ThemeContext';
 import type {
   LectureRecord,
@@ -16,12 +16,15 @@ import {
   ClockIcon,
   MinusCircleIcon,
   QueueListIcon,
+  ArrowPathIcon,
 } from '@heroicons/react/24/outline';
+import { lecturesApi } from '@/app/utils/programs/lecturesApi';
 
 interface CourseOverviewModalProps {
   isOpen: boolean;
   onClose: () => void;
   roomData: ProgramRoomData | null;
+  onRefreshRoom?: () => Promise<void> | void;
 }
 
 function formatEnrollmentDate(dateStr?: string): string {
@@ -68,6 +71,7 @@ export const LectureOverviewModal: React.FC<CourseOverviewModalProps> = ({
   isOpen,
   onClose,
   roomData,
+  onRefreshRoom,
 }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -77,6 +81,8 @@ export const LectureOverviewModal: React.FC<CourseOverviewModalProps> = ({
     [roomData]
   );
 
+
+  const [retakingLectureId, setRetakingLectureId] = useState<string | null>(null);
   const { completedCount, remainingCount, progressPercentage } = useMemo(() => {
     const total = lectures.length;
     if (total === 0) {
@@ -99,6 +105,22 @@ export const LectureOverviewModal: React.FC<CourseOverviewModalProps> = ({
       progressPercentage: pct,
     };
   }, [lectures]);
+
+  const handleRetakeLecture = async (lecture: LectureRecord) => {
+    const programId = roomData?.id ?? lecture.programId;
+    if (!programId || retakingLectureId) return;
+
+    setRetakingLectureId(lecture.id);
+    try {
+      await lecturesApi.update(programId, lecture.id, {
+        status: 'in_progress',
+        isCompleted: true,
+      });
+      await onRefreshRoom?.();
+    } finally {
+      setRetakingLectureId(null);
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -249,10 +271,10 @@ export const LectureOverviewModal: React.FC<CourseOverviewModalProps> = ({
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {lectures.map((lecture) => {
-                  const isInProgress =
-                    !lecture.isCompleted && lecture.status === 'in_progress';
-                  const isDone =
-                    lecture.isCompleted || lecture.status === 'completed';
+                  
+                  const isInProgress = lecture.status === 'in_progress'; //!lecture.isCompleted && 
+                  
+                  const isDone = lecture.status === 'completed'; //lecture.isCompleted || 
 
                   return (
                     <div
@@ -288,6 +310,31 @@ export const LectureOverviewModal: React.FC<CourseOverviewModalProps> = ({
                         <p className="text-xs font-bold leading-snug">
                           {lecture.title}
                         </p>
+
+                        {isDone && (
+                          <button
+                            type="button"
+                            disabled={retakingLectureId === lecture.id}
+                            onClick={() => handleRetakeLecture(lecture)}
+                            className={`mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all disabled:opacity-50 ${
+                              isDark
+                                ? 'border-emerald-600/60 bg-emerald-950/60 text-emerald-300 hover:bg-emerald-900/70'
+                                : 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                            }`}
+                          >
+                            <ArrowPathIcon
+                              className={`w-3.5 h-3.5 ${
+                                retakingLectureId === lecture.id ? 'animate-spin' : ''
+                              }`}
+                            />
+                            <span>
+                              {retakingLectureId === lecture.id
+                                ? 'Updating...'
+                                : 'Retake Lecture'}
+                            </span>
+                          </button>
+                        )}
+
                       </div>
 
                       {renderLectureStatusIcon(

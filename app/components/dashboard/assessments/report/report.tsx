@@ -167,8 +167,7 @@ export default function ExamReportPage() {
       <div className="max-w-7xl mx-auto space-y-6 print:p-0 print:m-0 print:max-w-none">
         
         {/* Navigation Actions Header */}
-        <div className="flex flex-col sm:flex-row max-sm:hidden items-start sm:items-center justify-between 
-        gap-4 print:hidden">
+        <div className="flex flex-col sm:flex-row max-sm:hidden items-start sm:items-center justify-between gap-4 print:hidden">
           <button
             onClick={() => router.push('/dashboard')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm border 
@@ -182,7 +181,7 @@ export default function ExamReportPage() {
           </button>
 
           <button
-            onClick={() => router.push('/dashboard/assessments')}
+            onClick={() => router.push(`/dashboard/assessments/exams/${sessionId}`)}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm border 
               transition-all cursor-pointer ${
               isDark
@@ -190,7 +189,7 @@ export default function ExamReportPage() {
                 : 'border-zinc-300 hover:bg-zinc-100 text-zinc-700'
             }`}
           >
-            Practice Another Exam <ArrowRight className="w-4 h-4" />
+            Retake This Exam Here <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
