@@ -7,11 +7,13 @@ import {
   MicrophoneIcon,
 } from '@heroicons/react/24/outline';
 import {
+  ApiError,
   programApi,
   type AcademicLevel,
   type Program,
   type ProgramType,
 } from '@/app/utils/programs/programApi';
+import { useRouter } from 'next/navigation';
 
 interface ProgramEnrollmentFormProps {
   userId: string;
@@ -227,6 +229,7 @@ export const ProgramEnrollmentForm: React.FC<ProgramEnrollmentFormProps> = ({
 }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const router = useRouter();
 
   const [programType, setProgramType] = useState<ProgramType>('PROGRAM');
   const [fieldOfStudy, setFieldOfStudy] = useState<string>('');
@@ -306,12 +309,42 @@ export const ProgramEnrollmentForm: React.FC<ProgramEnrollmentFormProps> = ({
         onCreated(response.data);
       }
     } catch (err) {
+      const apiErr = err as ApiError | undefined;
+      const redirectUrl = apiErr?.redirectUrl;
+
+      if (apiErr?.status === 402 || redirectUrl) {
+        const target = '/dashboard/pricing'; // https://www.infobeatlive.com redirectUrl || 
+
+        setErrorMsg(
+          apiErr?.message || 'Upgrade required. Redirecting to pricing...'
+        );
+
+        try {
+          const parsed = new URL(target, window.location.origin);
+          if (parsed.origin === window.location.origin) {
+            router.push(`${parsed.pathname}${parsed.search}`);
+          } else {
+            window.location.assign(parsed.toString());
+          }
+        } catch {
+          router.push('/dashboard/pricing');
+        }
+        return;
+      }
+
       setErrorMsg(
         err instanceof Error ? err.message : 'Failed to enroll in program.'
       );
     } finally {
       setIsSubmitting(false);
     }
+    // } catch (err) {
+    //   setErrorMsg(
+    //     err instanceof Error ? err.message : 'Failed to enroll in program.'
+    //   );
+    // } finally {
+    //   setIsSubmitting(false);
+    // }
   };
 
   const inputClass = `w-full px-4 py-2.5 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/50 ${

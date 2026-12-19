@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Cookies from 'js-cookie';
 import { useTheme } from '@/app/context/ThemeContext';
 import {
@@ -8,6 +8,7 @@ import {
   type ProgramRoomData,
   type LectureRecord,
   type TopicRecord,
+  ApiError,
 } from '@/app/utils/programs/programRoomApi';
 
 import { LectureHeader } from './LectureHeader';
@@ -30,6 +31,7 @@ export interface StagedQuestion {
 export default function LectureRoomPage() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const router = useRouter();
 
   const userId = Cookies.get('userId') ?? '';
   const params = useParams();
@@ -86,12 +88,47 @@ export default function LectureRoomPage() {
         null;
       setSelectedTopic(initialTopic);
     } catch (err) {
+      const apiErr = err as Partial<ApiError> | undefined;
+      const isPlanBlocked =
+        apiErr?.status === 402 ||
+        apiErr?.code === 'BILLING_EXPIRED' ||
+        apiErr?.code === 'PLAN_HOURS_LIMIT_REACHED' ||
+        Boolean(apiErr?.redirectUrl);
+
+      if (isPlanBlocked) {
+        const message =
+          apiErr?.message ||
+          'Your plan limit or billing cycle requires an upgrade. Redirecting to pricing...';
+        setRoomError(message);
+
+        const target = '/dashboard/pricing'; //apiErr?.redirectUrl ||
+        try {
+          const parsed = new URL(target, window.location.origin);
+          if (parsed.origin === window.location.origin) {
+            router.push(`${parsed.pathname}${parsed.search}`);
+          } else {
+            window.location.assign(parsed.toString());
+          }
+        } catch {
+          router.push('/dashboard/pricing');
+        }
+        return;
+      }
+
       setRoomError(
         err instanceof Error ? err.message : 'Failed to load lecture room.'
       );
     } finally {
       setIsLoadingRoom(false);
     }
+    // }  catch (err) {
+    //   setRoomError(
+    //     err instanceof Error ? err.message : 'Failed to load lecture room.'
+    //   );
+    // } finally {
+    //   setIsLoadingRoom(false);
+    // }
+
   }, [userId, programId]);
 
   useEffect(() => {

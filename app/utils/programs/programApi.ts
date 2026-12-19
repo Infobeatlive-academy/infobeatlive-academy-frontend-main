@@ -132,6 +132,25 @@ export interface ProgramDeleteResponse {
   };
 }
 
+export class ApiError extends Error {
+  status: number;
+  code?: string;
+  redirectUrl?: string;
+
+  constructor(
+    message: string,
+    status: number,
+    code?: string,
+    redirectUrl?: string
+  ) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+    this.redirectUrl = redirectUrl;
+  }
+}
+
 async function fetchWithAuth<T>(
   endpoint: string,
   options: RequestInit = {},
@@ -157,12 +176,25 @@ async function fetchWithAuth<T>(
 
   const data = await response.json();
 
+  // if (!response.ok || data.status === "error" || data.success === false) {
+  //   const errorMessage =
+  //     data.error ||
+  //     data.message ||
+  //     `Request failed with status ${response.status}`;
+  //   throw new Error(errorMessage);
+  // }
+
   if (!response.ok || data.status === "error" || data.success === false) {
     const errorMessage =
       data.error ||
       data.message ||
       `Request failed with status ${response.status}`;
-    throw new Error(errorMessage);
+    throw new ApiError(
+      errorMessage,
+      response.status,
+      data.code,
+      data.redirectUrl
+    );
   }
 
   return data as T;
