@@ -6,7 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 import Link from 'next/link';
 import Cookies from 'js-cookie'; 
 import { useRouter } from 'next/navigation';
-import { DownloadIcon, Mail, VideoIcon } from 'lucide-react';
+import { BookOpen, DownloadIcon, Mail, VideoIcon } from 'lucide-react';
 import Notifications from './settings/notifications';
 import { logout } from '@/app/utils/account/auth';
 
@@ -73,12 +73,12 @@ interface TopbarProps { onMenuToggle: () => void }
         </div>
      
         <div className="relative ml-3 w-full">
-        <Link href={{pathname:'/dashboard/settings/demo'}}>
+        <Link href={{pathname:'/dashboard/settings/docs'}}>
         <button className={`flex justify-center gap-2 p-1 px-4 w-full  rounded-md transition-colors duration-200
             ${theme === 'dark' ? 'text-white-300 hover:bg-zinc-700 border border-zinc-700'  
               : 'text-zinc-600 hover:bg-zinc-100 border'}`} 
             title={theme === 'dark' ? 'Switch to Light Mode'  : 'Switch to Dark Mode'}>
-            <span className='flex flex-row gap-2'> <VideoIcon className=' w-5'/>See Video Demo</span>
+            <span className='flex flex-row gap-2'> <BookOpen className=' w-5'/>Academy Docs</span>
          </button>
          </Link>
          </div>
@@ -130,11 +130,11 @@ interface TopbarProps { onMenuToggle: () => void }
                  </span>
               </Link>
 
-              <Link href="/dashboard/settings/demo" className={`block px-4 py-2 text-sm
+              <Link href="/dashboard/settings/docs" className={`block px-4 py-2 text-sm
                ${theme === 'dark' ? 'text-zinc-200 hover:bg-zinc-600' : 'text-zinc-700 hover:bg-zinc-100'}`}>
                 <span className='flex flex-row gap-2'>
-                   <VideoIcon className=' w-5'/>
-                   See Video Demo
+                   <BookOpen className=' w-5'/>
+                   Academy Docs
                  </span>
               </Link>
 

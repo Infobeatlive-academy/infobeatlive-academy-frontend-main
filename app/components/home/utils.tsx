@@ -1,6 +1,7 @@
 
 export type NavigationTab =
   | 'home'
+  | 'docs'
   | 'what-we-do'
   | 'how-it-works'
   | 'services'

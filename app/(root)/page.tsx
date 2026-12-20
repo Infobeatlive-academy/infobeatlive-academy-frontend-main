@@ -11,6 +11,7 @@ import FeedbackPageHome from "../components/dashboard/feedback/FeedbackPageHome"
 import ContactUsPageHome from "../components/dashboard/contact/ContactPageHome";
 import {  PricingSection } from "../components/home/PricingSection";
 import WatchedVideoDemoPageHome from "../components/home/WatchedVideoDemoPage";
+import AcademyDocsPageHome from "../components/home/docs/AcademyDocsPageHome";
 
 type TabId =
   | 'home'
@@ -61,6 +62,7 @@ export default function App() {
         {activeTab === 'contact' && <ContactUsPageHome /> }
         {activeTab === 'feedback' && <FeedbackPageHome /> }
         {activeTab === 'demo' && <WatchedVideoDemoPageHome /> }
+        {activeTab === 'docs' && <AcademyDocsPageHome />}
 
       </main>
 

@@ -4,7 +4,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { ArrowRightCircle, HomeIcon, MailIcon, School, 
-LockIcon, MessageCircle,  VideoIcon, ShieldCheck} from 'lucide-react';
+LockIcon, MessageCircle,  VideoIcon, ShieldCheck,
+BookAIcon,
+BookIcon,
+BookOpen} from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import {  CurrencyDollarIcon } from '@heroicons/react/24/solid';
 import {  Cog6ToothIcon} from '@heroicons/react/24/outline';
@@ -44,7 +47,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       section: 'Lectures & Research',
       items: [ 
         { name: 'Study Programs', href: '/dashboard/main', icon: School },
-        { name: 'See Video Demo', href: '/dashboard/settings/demo', icon: VideoIcon},
+        { name: 'Academy Docs', href: '/dashboard/settings/docs', icon: BookOpen},
         { name: 'Account Settings', href: '/dashboard/settings', icon:  Cog6ToothIcon },
       ],
     },

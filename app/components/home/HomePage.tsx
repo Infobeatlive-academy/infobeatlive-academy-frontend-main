@@ -88,13 +88,13 @@ export const HomePageView: FC<ViewProps> = ({ onNavigate, onOpenAuth }) => {
               {/* <a href="/demo" target="_blank" rel="noreferrer"> */}
                 <button
                   type="button"
-                  onClick={() => onNavigate('demo')}
+                  onClick={() => onNavigate('pricing')}
                   className="max-sm:w-full px-7 py-4 rounded-xl bg-zinc-900/90 hover:bg-zinc-800
                     text-zinc-200 border border-zinc-700 font-semibold text-sm tracking-wider
                     uppercase transition-all flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <Play className="w-4 h-4 text-emerald-400 fill-emerald-400" />
-                  <span className="font-serif">See Video Demo Now</span>
+                  <span className="font-serif">Choose Academic Plans</span>
                 </button>
               {/* </a> */}
             </div>

@@ -13,7 +13,7 @@ export const InstitutionalHeader: FC<HeaderProps> = ({ activeTab, setActiveTab, 
 
   const navItems: { id: NavigationTab; label: string }[] = [
     { id: 'home', label: 'HOME' },
-    { id: 'demo', label: 'VIDEO DEMO' },
+    { id: 'docs', label: 'ACADEMY DOCS' },
     // { id: 'catalog', label: 'STUDY PROGRAMS' },
     //{ id: 'how-it-works', label: 'HOW IT WORKS' },
     { id: 'pricing', label: 'PRICING' },
