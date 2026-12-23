@@ -2,10 +2,11 @@
 import React from 'react';
 import { useTheme } from '@/app/context/ThemeContext';
 import { PlayIcon,  DocumentTextIcon, BuildingLibraryIcon } from '@heroicons/react/24/outline';
-import { type Program } from '@/app/utils/programs/programApi';
+import { programApi, type Program } from '@/app/utils/programs/programApi';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2Icon } from 'lucide-react';
+import Cookies from 'js-cookie';
 
 interface EnrolledProgramCardProps {
   program: Program;
@@ -16,6 +17,7 @@ export const EnrolledProgramCard: React.FC<EnrolledProgramCardProps> = ({ progra
   const isDark = theme === 'dark';
   const router = useRouter();
 
+  const userId = Cookies.get('userId') as string | undefined;
 
   const handlePrograms = async () => {
       try {
@@ -24,7 +26,17 @@ export const EnrolledProgramCard: React.FC<EnrolledProgramCardProps> = ({ progra
         console.error('Error during logout:', error.message);
       }
     };
-         
+  
+  
+  // const handleDeletePrograms = async (programId:string) => {
+  //     try {
+
+  //       const response = await programApi.delete(userId as any, programId as any );
+  //       console.log('response delete',response)
+  //     } catch (error:any) {
+  //       console.error('Error during logout:', error.message);
+  //     }
+  //   };
 
   return (
     <>
@@ -118,7 +130,8 @@ export const EnrolledProgramCard: React.FC<EnrolledProgramCardProps> = ({ progra
             <span>Lectures</span>
           </button>)}
 
-          <button type="button" className={`py-2.5 px-3 rounded-xl border font-bold text-xs flex items-center 
+          <button  //onClick={() => handleDeletePrograms(program.id)}
+          type="button" className={`py-2.5 px-3 rounded-xl border font-bold text-xs flex items-center 
               justify-center gap-1.5 transition-all ${  isDark
                 ? 'bg-zinc-800 hover:bg-zinc-700 border-zinc-700 text-zinc-200'
                 : 'bg-zinc-100 hover:bg-zinc-200 border-zinc-300 text-zinc-800'}`}>
