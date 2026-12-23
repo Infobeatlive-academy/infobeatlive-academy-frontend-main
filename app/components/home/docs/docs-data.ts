@@ -187,7 +187,7 @@ export const PROGRAM_GUIDES: ProgramGuide[] = [
     },
     requiredFields: [
       { field: 'Program Type', guidance: 'Select LIBRARY.', example: 'LIBRARY' },
-      { field: 'Name', guidance: 'Publicly available book title.', example: 'Introduction to Algorithms (Public Reference)' },
+      { field: 'Name', guidance: 'Publicly available book title.', example: 'Write book name or (Public Reference)' },
       { field: 'Purpose', guidance: 'Reading comprehension, exam support, or reference.', example: 'Full book walkthrough for coursework' },
       { field: 'Level', guidance: 'Choose Learning or Research style.', example: 'Learning' },
       { field: 'Language', guidance: 'Select output language.', example: 'English' },
