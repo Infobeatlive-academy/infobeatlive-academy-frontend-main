@@ -68,44 +68,44 @@ export default function AccountSettingsPage() {
       setFetching(true);
 
       // ✅ 1. Check localStorage first
-      if (typeof window !== 'undefined') {
-        const cached = localStorage.getItem(storageKey);
+      // if (typeof window !== 'undefined') {
+      //   const cached = localStorage.getItem(storageKey);
 
-        if (cached) {
-          const u: UserItem = JSON.parse(cached);
+      //   if (cached) {
+      //     const u: UserItem = JSON.parse(cached);
 
-          setProfile({
-            fullName: u.fullName || '',
-            email: u.email || '',
-            phoneNumber: u.phoneNumber || '',
-            location: u.location || '',
-            bio: u.bio || '',
-          });
+      //     setProfile({
+      //       fullName: u.fullName || '',
+      //       email: u.email || '',
+      //       phoneNumber: u.phoneNumber || '',
+      //       location: u.location || '',
+      //       bio: u.bio || '',
+      //     });
 
-          setAcademic({
-            academicLevel: u.academicLevel || '',
-            streamSpecialization: u.streamSpecialization || '',
-            fieldOfInterest: u.fieldOfInterest || '',
-            institutionName: u.institutionName || '',
-            graduationYear: u.graduationYear ? String(u.graduationYear) : '',
-            targetPercentage: u.targetPercentage ? String(u.targetPercentage) : '',
-          });
+      //     setAcademic({
+      //       academicLevel: u.academicLevel || '',
+      //       streamSpecialization: u.streamSpecialization || '',
+      //       fieldOfInterest: u.fieldOfInterest || '',
+      //       institutionName: u.institutionName || '',
+      //       graduationYear: u.graduationYear ? String(u.graduationYear) : '',
+      //       targetPercentage: u.targetPercentage ? String(u.targetPercentage) : '',
+      //     });
 
-          setPayment({
-            planType: u.planType || 'Free Tier',
-            billingCycle: u.billingCycle || 'N/A',
-            nextBillingDate: u.nextBillingDate
-              ? new Date(u.nextBillingDate).toLocaleDateString()
-              : 'N/A',
-            lastPaymentDate: u.lastPaymentDate
-              ? new Date(u.lastPaymentDate).toLocaleDateString()
-              : 'N/A',
-          });
+      //     setPayment({
+      //       planType: u.planType || 'Free Tier',
+      //       billingCycle: u.billingCycle || 'N/A',
+      //       nextBillingDate: u.nextBillingDate
+      //         ? new Date(u.nextBillingDate).toLocaleDateString()
+      //         : 'N/A',
+      //       lastPaymentDate: u.lastPaymentDate
+      //         ? new Date(u.lastPaymentDate).toLocaleDateString()
+      //         : 'N/A',
+      //     });
 
-          setFetching(false);
-          return; // 🚨 stop API call
-        }
-      }
+      //     setFetching(false);
+      //     return; // 🚨 stop API call
+      //   }
+      // }
 
       // ❌ 2. API call (unchanged)
       const res = await userManagementApi.getUserInfo(userId);
