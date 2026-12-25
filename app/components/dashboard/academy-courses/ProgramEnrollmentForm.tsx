@@ -380,7 +380,7 @@ const TYPE_CONFIGS: Record<ProgramType, TypeConfig> = {
       { value: 'K-12', label: 'Grade 1 to 12 Level' },
       { value: 'DEGREE', label: 'Under Graduate Level' },
       { value: 'MASTERS', label: 'Post Graduate Level (Masters)' },
-      { value: 'PHD', label: 'Professional Level (PHD)' },
+      { value: 'PHD', label: 'Doctoral Level (PhD)' },
     ],
     languageLabel: 'Choose Lecture Language',
     bioLabel: 'Career & Academic Bio Statement',

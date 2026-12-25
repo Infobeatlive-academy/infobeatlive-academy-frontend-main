@@ -195,7 +195,7 @@ export default function AcademyCoursesPage() {
                     isDark ? 'text-zinc-300' : 'text-zinc-600'
                   }`}
                 >
-                  Enroll in accredited global programs and track your customized
+                  Enroll in global programs and track your customized
                   study roadmaps.
                 </p>
               </div>

@@ -56,7 +56,7 @@ export const LectureHeader: React.FC<LectureHeaderProps> = ({
                   : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
               }`}>
                 <SignalIcon className="w-3 h-3 animate-pulse" />
-                {isLectureOngoing ? 'Live Lecture Ongoing' : 'This Lecture Finished'}
+                {isLectureOngoing ? 'Live Lecture Ongoing' : 'This Lecture Paused'}
               </span>
             </div>
             <p className={`text-[12.5px]  ${ isDark ? ' text-zinc-300' : ' text-zinc-600' }`}>InfoBeatLive AI Lecture Room</p>
